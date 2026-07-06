@@ -1,0 +1,41 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: antragsservice
+  description: Service zur Erfassung und Verwaltung von Anträgen
+spec:
+  type: service
+  lifecycle: production
+  owner: my-team
+  providesApis:
+    - antragsservice-api
+
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: scoringservice
+  description: Service zur Berechnung von Scorings für Anträge
+spec:
+  type: service
+  lifecycle: production
+  owner: my-team
+  dependsOn:
+    - component:default/antragsservice
+  providesApis:
+    - scoringservice-api
+
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: entscheidungsservice
+  description: Service zur Ableitung von Entscheidungen auf Basis der Scoring-Ergebnisse
+spec:
+  type: service
+  lifecycle: production
+  owner: my-team
+  dependsOn:
+    - component:default/scoringservice
+  providesApis:
+    - entscheidungsservice-api
